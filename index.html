@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maulana Development - Professional IT Solutions & Security Services</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0066ff 0%, #6c5ce7 50%, #a29bfe 100%);
+            --secondary-gradient: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            --accent-gradient: linear-gradient(135deg, #00b894 0%, #55efc4 100%);
+            --dark-gradient: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+            --text-light: rgba(255, 255, 255, 0.9);
+            --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-medium: 0 12px 40px rgba(31, 38, 135, 0.4);
+            --shadow-heavy: 0 20px 60px rgba(31, 38, 135, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--primary-gradient);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Enhanced Header */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-light);
+            border-bottom: 1px solid var(--glass-border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: #0066ff;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background: var(--secondary-gradient);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad1" cx="30%" cy="30%" r="70%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient><radialGradient id="grad2" cx="70%" cy="70%" r="60%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.05"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="300" fill="url(%23grad1)"/><circle cx="700" cy="700" r="250" fill="url(%23grad2)"/></svg>');
+            animation: floatBackground 8s ease-in-out infinite;
+        }
+
+        @keyframes floatBackground {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            33% { transform: translate(-20px, -30px) rotate(1deg); }
+            66% { transform: translate(20px, -20px) rotate(-1deg); }
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: slideInDown 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            opacity: 0.95;
+            animation: slideInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            line-height: 1.7;
+            animation: slideInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 15px 32px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .cta-button.primary {
+            background: var(--secondary-gradient);
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .cta-button.primary:hover {
+            background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Skills Section */
+        .skills {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Enhanced Performance Dashboard */
+        .dashboard {
+            padding: 100px 0;
+            background: var(--dark-gradient);
+            color: white;
+            position: relative;
+        }
+
+        .dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+        }
+
+        .dashboard .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .metric-card:hover::before {
+            opacity: 1;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .metric-description {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .last-update {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Enhanced Projects Timeline */
+        .projects {
+            padding: 100px 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-gradient);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 45%;
+            padding: 0 2rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 55%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            top: 0;
+            z-index: 3;
+            border: 4px solid white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .timeline-item:nth-child(odd)::before {
+            right: -14px;
+        }
+
+        .timeline-item:nth-child(even)::before {
+            left: -14px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .project-card:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-progress {
+            background: linear-gradient(135deg, #ff7675, #e17055);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .status-progress::before {
+            content: '●';
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.1);
+            color: #0066ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-progress {
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary-gradient);
+            border-radius: 4px;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .project-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Enhanced Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="contact-grad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="500" cy="500" r="400" fill="url(%23contact-grad)"/></svg>');
+        }
+
+        .contact .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            background: var(--glass-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0;
+                padding-left: 4rem;
+            }
+
+            .timeline-item::before {
+                left: 18px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">MAULANA DZAKY DEVELOPMENT</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Services</a></li>
+                <li><a href="#dashboard">Performance</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Elite IT Solutions & Development</h1>
+            <div class="hero-subtitle">Maulana Development</div>
+            <p>Transforming businesses through cutting-edge technology, robust security solutions, and innovative programming. Your trusted partner for comprehensive IT services and digital transformation.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="cta-button primary">🚀 View Projects</a>
+                <a href="#contact" class="cta-button">💬 Get Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container scroll-reveal">
+            <h2 class="section-title">Professional Services</h2>
+            <p class="section-subtitle">Comprehensive IT solutions tailored to drive your business forward with cutting-edge technology and industry best practices.</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Data Entry & Management</h3>
+                    <p>Precise data processing, validation, and management services with 99.9% accuracy guarantee and automated quality control systems.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>Modern, scalable web applications built with React, Node.js, and cloud-native technologies for optimal performance and user experience.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">💻</div>
+                    <h3>IT Programming</h3>
+                    <p>Custom software development using Python, Java, JavaScript, and .NET frameworks with clean architecture and best coding practices.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔒</div>
+                    <h3>Security & Web Protection</h3>
+                    <p>Comprehensive cybersecurity solutions including penetration testing, vulnerability assessments, and secure architecture implementation.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📈</div>
+                    <h3>Data Analysis & BI</h3>
+                    <p>Advanced analytics, machine learning models, and business intelligence dashboards using Python, R, and modern visualization tools.</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🛒</div>
+                    <h3>E-commerce Solutions</h3>
+                    <p>Full-stack e-commerce platforms with payment integration, inventory management, and advanced analytics for business growth.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container scroll-reveal">
+            <h2 class="section-title">Performance Metrics</h2>
+            <p class="section-subtitle">Real-time insights into our project delivery and client satisfaction rates</p>
+            <div class="dashboard-grid">
+                <div class="metric-card">
+                    <div class="metric-value">250+</div>
+                    <div class="metric-label">Projects Delivered</div>
+                    <div class="metric-description">Successfully completed across various industries</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">99.2%</div>
+                    <div class="metric-label">Client Satisfaction</div>
+                    <div class="metric-description">Based on post-project surveys and reviews</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">1+</div>
+                    <div class="metric-label">Month Excellence</div>
+                    <div class="metric-description">Proven track record in IT solutions</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">24/7</div>
+                    <div class="metric-label">Support & Monitoring</div>
+                    <div class="metric-description">Continuous system monitoring and support</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">45+</div>
+                    <div class="metric-label">Security Audits</div>
+                    <div class="metric-description">Completed with zero critical vulnerabilities</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">15</div>
+                    <div class="metric-label">Tech Certifications</div>
+                    <div class="metric-description">Industry-recognized professional certifications</div>
+                </div>
+            </div>
+            <div class="last-update">
+                🔄 Dashboard Last Updated: September 2025 | Real-time Monitoring Active
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Projects Timeline -->
+    <section id="projects" class="projects">
+        <div class="container scroll-reveal">
+            <h2 class="section-title">Current Projects Timeline</h2>
+            <p class="section-subtitle">Live tracking of our ongoing development projects and their current progress</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Enterprise Security Audit Platform</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Developing comprehensive cybersecurity assessment platform with automated vulnerability scanning and real-time threat detection for enterprise clients.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Security Tools</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <small>Progress: 75% Complete</small>
+                        </div>
+                        <p class="project-date">Started: July 2025 • Expected: November 2025</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">AI-Powered E-commerce Analytics</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Building machine learning-driven analytics dashboard for e-commerce optimization with predictive sales forecasting and customer behavior analysis.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <small>Progress: 60% Complete</small>
+                        </div>
+                        <p class="project-date">Started: August 2025 • Expected: December 2025</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Blockchain Supply Chain System</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Developing decentralized supply chain management system with smart contracts for transparency and traceability in logistics operations.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Solidity</span>
+                            <span class="tech-tag">Web3.js</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Ethereum</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%"></div>
+                            </div>
+                            <small>Progress: 45% Complete</small>
+                        </div>
+                        <p class="project-date">Started: September 2025 • Expected: February 2026</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Healthcare Data Management Portal</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">HIPAA-compliant healthcare data platform with advanced encryption, patient records management, and real-time medical analytics.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">.NET Core</span>
+                            <span class="tech-tag">SQL Server</span>
+                            <span class="tech-tag">Azure</span>
+                            <span class="tech-tag">Security</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <small>Progress: 85% Complete</small>
+                        </div>
+                        <p class="project-date">Started: June 2025 • Expected: October 2025</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Real-time Financial Trading Dashboard</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">High-frequency trading dashboard with real-time market data, algorithmic trading capabilities, and advanced risk management tools.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Java</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">Redis</span>
+                            <span class="tech-tag">WebSocket</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                            <small>Progress: 70% Complete</small>
+                        </div>
+                        <p class="project-date">Started: July 2025 • Expected: November 2025</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">IoT Smart Manufacturing System</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Industrial IoT platform for smart manufacturing with sensor integration, predictive maintenance, and production optimization algorithms.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">MQTT</span>
+                            <span class="tech-tag">InfluxDB</span>
+                            <span class="tech-tag">Docker</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 55%"></div>
+                            </div>
+                            <small>Progress: 55% Complete</small>
+                        </div>
+                        <p class="project-date">Started: August 2025 • Expected: January 2026</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Cloud-Native Microservices Architecture</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Scalable microservices platform with containerization, service mesh, and automated CI/CD pipeline for enterprise-grade applications.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Kubernetes</span>
+                            <span class="tech-tag">Docker</span>
+                            <span class="tech-tag">Istio</span>
+                            <span class="tech-tag">GitLab CI</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <small>Progress: 40% Complete</small>
+                        </div>
+                        <p class="project-date">Started: September 2025 • Expected: March 2026</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Advanced Web Security Framework</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Comprehensive web application security framework with automated threat detection, WAF integration, and zero-trust architecture implementation.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Go</span>
+                            <span class="tech-tag">Nginx</span>
+                            <span class="tech-tag">ModSecurity</span>
+                            <span class="tech-tag">OAuth 2.0</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <small>Progress: 65% Complete</small>
+                        </div>
+                        <p class="project-date">Started: August 2025 • Expected: December 2025</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Big Data Processing Pipeline</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Scalable data processing pipeline for big data analytics with stream processing, data lake architecture, and machine learning integration.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Apache Spark</span>
+                            <span class="tech-tag">Kafka</span>
+                            <span class="tech-tag">Hadoop</span>
+                            <span class="tech-tag">AWS</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                            <small>Progress: 50% Complete</small>
+                        </div>
+                        <p class="project-date">Started: July 2025 • Expected: January 2026</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Multi-Platform Mobile Application</h3>
+                                <span class="project-status status-progress">In Progress</span>
+                            </div>
+                        </div>
+                        <p class="project-description">Cross-platform mobile application with offline capabilities, real-time synchronization, and advanced biometric authentication features.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">GraphQL</span>
+                            <span class="tech-tag">TypeScript</span>
+                        </div>
+                        <div class="project-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <small>Progress: 80% Complete</small>
+                        </div>
+                        <p class="project-date">Started: June 2025 • Expected: October 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container scroll-reveal">
+            <h2 class="section-title">Let's Build Something Amazing</h2>
+            <p class="section-subtitle">Ready to transform your business with cutting-edge technology? Let's discuss your project requirements and create innovative solutions together.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <h3>Business Email</h3>
+                    <p>maulldzaky881@gmail.com</p>
+                    <small>Response within 2 hours</small>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <h3>Direct Line</h3>
+                    <p>+62 852-1536-0717</p>
+                    <small>Available 24/7 for urgent projects</small>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🌍</div>
+                    <h3>Location</h3>
+                    <p>Jakarta Selatan, West Java, Indonesia</p>
+                    <small>Serving clients globally</small>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <h3>Professional Network</h3>
+                    <p>linkedin.com/in/maulana-dev-pro</p>
+                    <small>Connect for collaborations</small>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🔧</div>
+                    <h3>Technical Support</h3>
+                    <p>support@maulana-dev.com</p>
+                    <small>Priority support for active projects</small>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📊</div>
+                    <h3>Project Consultation</h3>
+                    <p>consultation@maulana-dev.com</p>
+                    <small>Free initial assessment available</small>
+                </div>
+            </div>
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 20px; backdrop-filter: blur(20px);">
+                <h3 style="margin-bottom: 1rem;">🚀 Ready to Start Your Project?</h3>
+                <p style="margin-bottom: 1.5rem;">Get a free consultation and detailed project proposal tailored to your specific requirements.</p>
+                <a href="mailto:maulldzaky881@gmail.com" class="cta-button primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    📞 Schedule Free Consultation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Enhanced smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const scrolled = window.scrollY > 100;
+            
+            if (scrolled) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 12px 40px rgba(31, 38, 135, 0.5)';
+                header.style.borderBottom = '1px solid rgba(102, 126, 234, 0.2)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 8px 32px rgba(31, 38, 135, 0.37)';
+                header.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
+            }
+        });
+
+        // Advanced intersection observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    
+                    // Stagger animations for child elements
+                    const children = entry.target.querySelectorAll('.skill-card, .metric-card, .project-card, .contact-item');
+                    children.forEach((child, index) => {
+                        setTimeout(() => {
+                            child.style.animation = `slideInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards`;
+                        }, index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll reveal elements
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        // Enhanced metrics counter animation
+        function animateCounter(element, target, suffix = '', duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    start = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(start) + suffix;
+            }, 16);
+        }
+
+        // Trigger counter animation when dashboard is visible
+        const dashboardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const metrics = [
+                        { element: document.querySelectorAll('.metric-value')[0], target: 250, suffix: '+' },
+                        { element: document.querySelectorAll('.metric-value')[1], target: 99.2, suffix: '%' },
+                        { element: document.querySelectorAll('.metric-value')[2], target: 7, suffix: '+' },
+                        { element: document.querySelectorAll('.metric-value')[3], target: 24, suffix: '/7' },
+                        { element: document.querySelectorAll('.metric-value')[4], target: 45, suffix: '+' },
+                        { element: document.querySelectorAll('.metric-value')[5], target: 15, suffix: '' }
+                    ];
+                    
+                    metrics.forEach((metric, index) => {
+                        setTimeout(() => {
+                            animateCounter(metric.element, metric.target, metric.suffix);
+                        }, index * 200);
+                    });
+                    
+                    dashboardObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        dashboardObserver.observe(document.querySelector('.dashboard'));
+
+        // Progress bar animation
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach((bar, index) => {
+                        setTimeout(() => {
+                            const width = bar.style.width;
+                            bar.style.width = '0%';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 100);
+                        }, index * 200);
+                    });
+                    progressObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        progressObserver.observe(document.querySelector('.timeline'));
+
+        // Add dynamic particle background effect
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = '4px';
+            particle.style.height = '4px';
+            particle.style.background = 'rgba(255, 255, 255, 0.3)';
+            particle.style.borderRadius = '50%';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = '100vh';
+            particle.style.animation = `float-up ${5 + Math.random() * 5}s linear forwards`;
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 10000);
+        }
+
+        // Add CSS for particle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float-up {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Create particles periodically
+        setInterval(createParticle, 2000);
+
+        // Enhanced mobile navigation (for future implementation)
+        const createMobileMenu = () => {
+            // This would be implemented for mobile responsive design
+            // Adding placeholder for future mobile navigation
+        };
+
+        // Performance optimization: Lazy load images and heavy content
+        if ('IntersectionObserver' in window) {
+            // Future implementation for lazy loading
+        }
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.body.classList.remove('keyboard-navigation');
+        });
+    </script>
+</body>
+</html>
